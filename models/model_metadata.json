@@ -1,0 +1,9 @@
+{
+  "model": "XGBoost",
+  "cv_pr_auc_mean": 0.240564,
+  "cv_roc_auc_mean": 0.755628,
+  "validation_roc_auc": 0.7604496678917336,
+  "validation_pr_auc": 0.2509680630873797,
+  "training_rows": 307511,
+  "feature_count": 215
+}

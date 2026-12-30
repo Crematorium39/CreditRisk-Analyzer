@@ -1,0 +1,6 @@
+{
+  "standard_0_5": 0.5,
+  "balanced_f1": 0.6700925230979919,
+  "cost_fn_5_fp_1": 0.67,
+  "default": "balanced_f1"
+}
