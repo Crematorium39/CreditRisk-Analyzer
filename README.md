@@ -267,6 +267,42 @@ classés 1 : 6056
 
 La soumission Kaggle utilise les probabilités, pas les prédictions 0/1.
 
+## Application Streamlit
+
+L’application est dans :
+
+```text
+app/streamlit_app.py
+```
+
+Elle charge :
+
+- `models/xgboost_final.joblib`
+- `models/feature_columns.json`
+- `models/thresholds.json`
+- `models/model_metadata.json`
+- `data/processed/application_test_preprocessed.csv`
+
+Fonctionnalités :
+
+- sélection d’un client `SK_ID_CURR` ;
+- choix de politique de seuil ;
+- ajustement de variables prétraitées clés ;
+- prédiction XGBoost ;
+- décision accepter/refuser ;
+- explication SHAP des contributions ;
+- affichage des metadata du modèle.
+
+L’application utilise une matrice prétraitée issue de `application_test.csv`.
+
+Elle ne reçoit pas encore une ligne raw directement. Pour une application avec données raw, il faudra sauvegarder le preprocessing fitted.
+
+Lancer l’application :
+
+```bash
+streamlit run app/streamlit_app.py
+```
+
 ## Structure du projet
 
 ```text
@@ -302,6 +338,18 @@ python -m venv .venv
 pip install pandas numpy scikit-learn xgboost lightgbm joblib matplotlib seaborn
 ```
 
+Pour Streamlit et SHAP :
+
+```bash
+pip install streamlit shap
+```
+
+Ou installer tout depuis le manifest :
+
+```bash
+pip install -r requirements.txt
+```
+
 Le projet utilise actuellement Python 3.13 dans le `.venv`.
 
 ## Exécution
@@ -312,6 +360,7 @@ Le projet utilise actuellement Python 3.13 dans le `.venv`.
 4. Comparer les modèles.
 5. Exécuter la section XGBoost final.
 6. Charger `submission_xgboost.csv` pour Kaggle.
+7. Lancer `streamlit run app/streamlit_app.py`.
 
 ## Charger le modèle
 
@@ -352,7 +401,5 @@ Le DataFrame fourni au modèle doit contenir exactement les colonnes de `feature
 - Ajouter calibration des probabilités.
 - Tester plusieurs coûts métier.
 - Ajouter une validation finale indépendante.
-- Ajouter SHAP pour l’interprétabilité.
-- Ajouter une application Streamlit.
-- Ajouter `requirements.txt`.
+- Ajouter preprocessing fitted pour l’application raw.
 - Ajouter `train.py`.
